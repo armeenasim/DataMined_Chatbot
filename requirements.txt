@@ -1,0 +1,13 @@
+numpy
+scipy
+pandas
+scikit-learn      # sirf results verify karne ke liye
+mlxtend           # sirf A-Priori verify karne ke liye
+pyspark           # SON (Java 11/17 chahiye)
+mmh3              # Bloom filter hashing
+networkx          # PageRank comparison (M7)
+fastapi
+uvicorn
+streamlit
+requests
+anthropic         # optional: LLM se answer phrase karwane ke liye

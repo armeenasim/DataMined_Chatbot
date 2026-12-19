@@ -1,0 +1,333 @@
+{
+ "_note": "SAMPLE/PLACEHOLDER menu. Prices aur items brand websites/apps se replace karo (proposal: public menus). Format same rakho.",
+ "brands": {
+  "Cheezious": {
+   "items": [
+    {
+     "name": "Crown Crust Pizza (Medium)",
+     "price": 1450,
+     "category": "Pizza",
+     "aliases": [
+      "crown crust",
+      "kraun krast pizza",
+      "crown pizza"
+     ]
+    },
+    {
+     "name": "Behari Kebab Roll",
+     "price": 420,
+     "category": "Rolls",
+     "aliases": [
+      "behari roll",
+      "bihari kabab roll",
+      "behari rol"
+     ]
+    },
+    {
+     "name": "Zinger Burger",
+     "price": 480,
+     "category": "Burgers",
+     "aliases": [
+      "zinger",
+      "zingar burger",
+      "zinger bargar"
+     ]
+    },
+    {
+     "name": "Chicken Fajita Pizza (Medium)",
+     "price": 1250,
+     "category": "Pizza",
+     "aliases": [
+      "fajita pizza",
+      "fajeeta pizza"
+     ]
+    },
+    {
+     "name": "Garlic Mayo Fries",
+     "price": 330,
+     "category": "Sides",
+     "aliases": [
+      "fries",
+      "french fries",
+      "garlic fries"
+     ]
+    },
+    {
+     "name": "Cheese Sticks",
+     "price": 380,
+     "category": "Sides",
+     "aliases": [
+      "cheez sticks",
+      "cheese stik"
+     ]
+    },
+    {
+     "name": "Soft Drink 500ml",
+     "price": 120,
+     "category": "Drinks",
+     "aliases": [
+      "cold drink",
+      "drink",
+      "pepsi",
+      "coke"
+     ]
+    },
+    {
+     "name": "Chocolate Lava Cake",
+     "price": 350,
+     "category": "Desserts",
+     "aliases": [
+      "lava cake",
+      "choclate cake"
+     ]
+    }
+   ],
+   "deals": [
+    {
+     "name": "Cheezious Solo Deal",
+     "items": [
+      "Zinger Burger",
+      "Garlic Mayo Fries",
+      "Soft Drink 500ml"
+     ],
+     "price": 850
+    }
+   ]
+  },
+  "Ranchers": {
+   "items": [
+    {
+     "name": "Ranchers Zinger Burger",
+     "price": 520,
+     "category": "Burgers",
+     "aliases": [
+      "ranchers zinger",
+      "rancher burger"
+     ]
+    },
+    {
+     "name": "Mushroom Melt Burger",
+     "price": 590,
+     "category": "Burgers",
+     "aliases": [
+      "mushroom burger",
+      "mashroom burgar"
+     ]
+    },
+    {
+     "name": "Grilled Chicken Wrap",
+     "price": 470,
+     "category": "Wraps",
+     "aliases": [
+      "chicken wrap",
+      "grill chicken rap"
+     ]
+    },
+    {
+     "name": "Loaded Fries",
+     "price": 400,
+     "category": "Sides",
+     "aliases": [
+      "loded fries",
+      "loaded fry"
+     ]
+    },
+    {
+     "name": "Chicken Wings (6 pcs)",
+     "price": 560,
+     "category": "Sides",
+     "aliases": [
+      "wings",
+      "chicken wing",
+      "hot wings"
+     ]
+    },
+    {
+     "name": "Mint Margarita",
+     "price": 260,
+     "category": "Drinks",
+     "aliases": [
+      "mint margarita",
+      "pudina margarita",
+      "margarita"
+     ]
+    },
+    {
+     "name": "Brownie with Ice Cream",
+     "price": 430,
+     "category": "Desserts",
+     "aliases": [
+      "brownie",
+      "brownie icecream"
+     ]
+    }
+   ],
+   "deals": [
+    {
+     "name": "Ranchers Duo Deal",
+     "items": [
+      "Ranchers Zinger Burger",
+      "Mushroom Melt Burger",
+      "Loaded Fries"
+     ],
+     "price": 1350
+    }
+   ]
+  },
+  "Kababjees": {
+   "items": [
+    {
+     "name": "Chicken Seekh Kabab Roll",
+     "price": 450,
+     "category": "Rolls",
+     "aliases": [
+      "seekh roll",
+      "seekh kabab roll",
+      "sheekh kebab roll"
+     ]
+    },
+    {
+     "name": "Chicken Malai Boti",
+     "price": 780,
+     "category": "BBQ",
+     "aliases": [
+      "malai boti",
+      "malai botti"
+     ]
+    },
+    {
+     "name": "Mutton Karahi (Half)",
+     "price": 2100,
+     "category": "Karahi",
+     "aliases": [
+      "mutton karahi",
+      "karahi gosht",
+      "karhai"
+     ]
+    },
+    {
+     "name": "Garlic Naan",
+     "price": 90,
+     "category": "Breads",
+     "aliases": [
+      "lehsan naan",
+      "garlic nan",
+      "naan"
+     ]
+    },
+    {
+     "name": "Chicken Biryani",
+     "price": 620,
+     "category": "Rice",
+     "aliases": [
+      "biryani",
+      "biriyani",
+      "chicken biriyani"
+     ]
+    },
+    {
+     "name": "Raita",
+     "price": 80,
+     "category": "Sides",
+     "aliases": [
+      "raita",
+      "rayta"
+     ]
+    },
+    {
+     "name": "Kheer",
+     "price": 220,
+     "category": "Desserts",
+     "aliases": [
+      "kheer",
+      "kher"
+     ]
+    }
+   ],
+   "deals": [
+    {
+     "name": "Kababjees Family Deal",
+     "items": [
+      "Chicken Biryani",
+      "Chicken Malai Boti",
+      "Garlic Naan",
+      "Raita"
+     ],
+     "price": 1900
+    }
+   ]
+  },
+  "Savour": {
+   "items": [
+    {
+     "name": "Savour Special Pulao",
+     "price": 540,
+     "category": "Rice",
+     "aliases": [
+      "pulao",
+      "pulaao",
+      "special pulao"
+     ]
+    },
+    {
+     "name": "Chicken Tikka Karahi",
+     "price": 1500,
+     "category": "Karahi",
+     "aliases": [
+      "tikka karahi",
+      "chicken karahi",
+      "karahi"
+     ]
+    },
+    {
+     "name": "Beef Burger",
+     "price": 380,
+     "category": "Burgers",
+     "aliases": [
+      "beef bargar",
+      "beaf burger"
+     ]
+    },
+    {
+     "name": "Chicken Nuggets (8 pcs)",
+     "price": 410,
+     "category": "Sides",
+     "aliases": [
+      "nuggets",
+      "nagets",
+      "chicken nugets"
+     ]
+    },
+    {
+     "name": "Lassi (Sweet)",
+     "price": 200,
+     "category": "Drinks",
+     "aliases": [
+      "lassi",
+      "meethi lassi",
+      "lasi"
+     ]
+    },
+    {
+     "name": "Gulab Jamun (2 pcs)",
+     "price": 180,
+     "category": "Desserts",
+     "aliases": [
+      "gulab jaman",
+      "gulabjamun"
+     ]
+    }
+   ],
+   "deals": [
+    {
+     "name": "Savour Lunch Deal",
+     "items": [
+      "Savour Special Pulao",
+      "Lassi (Sweet)"
+     ],
+     "price": 690
+    }
+   ]
+  }
+ }
+}
