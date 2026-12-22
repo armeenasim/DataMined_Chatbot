@@ -17,7 +17,7 @@ def _tri(n):
 
 
 def _h(x, y, nb):
-    return (x * 1000003 + y) % nb
+    return (x * 92821 + y) % nb
 
 
 def pcy(baskets, min_count, max_k=3, n_buckets=1_000_003):
@@ -30,10 +30,11 @@ def pcy(baskets, min_count, max_k=3, n_buckets=1_000_003):
         if len(b) > 1:
             arr = np.asarray(b, dtype=np.int64)
             ii, jj = _tri(len(arr))
-            np.add.at(buckets, (arr[ii] * 1000003 + arr[jj]) % n_buckets, 1)
+            np.add.at(buckets, _h(arr[ii], arr[jj], n_buckets), 1)
     L1 = {(i,): c for i, c in ic.items() if c >= min_count}
     fi = {i for (i,) in L1}
-    bitmap = buckets >= min_count                   # between passes: counts -> bitmap (1 bit/bucket)
+    bitmap = buckets >= min_count                   # between passes: counts -> True/False bitmap
+    del buckets                                     # int32 counts ki memory free
     stats["frequent_buckets"] = int(bitmap.sum())
     pc = defaultdict(int)
     for b in baskets:                              # ---- PASS 2
@@ -51,7 +52,7 @@ def pcy(baskets, min_count, max_k=3, n_buckets=1_000_003):
 
 
 def _h2(x, y, nb):
-    return (x * 999983 + y * 1000033) % nb
+    return (x * 49999 + y * 65599) % nb
 
 
 def pcy_multistage(baskets, min_count, max_k=3, n_buckets=1_000_003):
@@ -66,10 +67,11 @@ def pcy_multistage(baskets, min_count, max_k=3, n_buckets=1_000_003):
         if len(b) > 1:
             arr = np.asarray(b, dtype=np.int64)
             ii, jj = _tri(len(arr))
-            np.add.at(buckets1, (arr[ii] * 1000003 + arr[jj]) % n_buckets, 1)
+            np.add.at(buckets1, _h(arr[ii], arr[jj], n_buckets), 1)
     L1 = {(i,): c for i, c in ic.items() if c >= min_count}
     fi = {i for (i,) in L1}
     bitmap1 = buckets1 >= min_count
+    del buckets1
     stats["frequent_buckets_pass1"] = int(bitmap1.sum())
 
     buckets2 = np.zeros(n_buckets, dtype=np.int32)
@@ -79,6 +81,7 @@ def pcy_multistage(baskets, min_count, max_k=3, n_buckets=1_000_003):
             if bitmap1[_h(x, y, n_buckets)]:
                 buckets2[_h2(x, y, n_buckets)] += 1
     bitmap2 = buckets2 >= min_count
+    del buckets2
     stats["frequent_buckets_pass2"] = int(bitmap2.sum())
 
     pc = defaultdict(int)
@@ -109,12 +112,13 @@ def pcy_multihash(baskets, min_count, max_k=3, n_buckets=500_009):
         if len(b) > 1:
             arr = np.asarray(b, dtype=np.int64)
             ii, jj = _tri(len(arr))
-            np.add.at(buckets1, (arr[ii] * 1000003 + arr[jj]) % n_buckets, 1)
-            np.add.at(buckets2, (arr[ii] * 999983 + arr[jj] * 1000033) % n_buckets, 1)
+            np.add.at(buckets1, _h(arr[ii], arr[jj], n_buckets), 1)
+            np.add.at(buckets2, _h2(arr[ii], arr[jj], n_buckets), 1)
     L1 = {(i,): c for i, c in ic.items() if c >= min_count}
     fi = {i for (i,) in L1}
     bitmap1 = buckets1 >= min_count
     bitmap2 = buckets2 >= min_count
+    del buckets1, buckets2
     stats["frequent_buckets_h1"] = int(bitmap1.sum())
     stats["frequent_buckets_h2"] = int(bitmap2.sum())
 

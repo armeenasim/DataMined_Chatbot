@@ -1,0 +1,33 @@
+# Python cache
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Virtual environment
+venv/
+.venv/
+
+# # Data (bari files; Kaggle se dobara download ho sakti hain)
+# data/raw/
+# data/raw_demo/
+# data/processed/
+
+# # Code chalane se banne wali files
+# results/
+# artifacts/
+*.pkl
+
+# Secrets (API keys)
+.env
+
+# # Spark
+# spark-warehouse/
+# metastore_db/
+# derby.log
+
+# Editor / OS
+.vscode/
+.idea/
+.ipynb_checkpoints/
+.DS_Store
+Thumbs.db
