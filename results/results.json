@@ -1,0 +1,303 @@
+{
+ "config": {
+  "raw": null,
+  "users": 10000,
+  "minsup": 0.003,
+  "min_conf": 0.2,
+  "min_lift": 1.2,
+  "partitions": 4,
+  "spark": false,
+  "skip_prep": false
+ },
+ "data": {
+  "baskets": 27089,
+  "users": 3000,
+  "min_support": 0.003,
+  "min_count": 82
+ },
+ "dfs_mapreduce": {
+  "dfs_stats": {
+   "n_servers": 6,
+   "replication": 3,
+   "total_chunks": 272,
+   "files": [
+    "baskets",
+    "items",
+    "orders",
+    "order_products"
+   ],
+   "chunks_per_file": {
+    "baskets": 14,
+    "items": 122,
+    "orders": 14,
+    "order_products": 122
+   },
+   "alive_servers": 6
+  },
+  "count_match_pandas": true,
+  "comm_cost_count": 41541,
+  "join_rows": 242107,
+  "comm_cost_join": 269196,
+  "killed_server": "cs_0",
+  "recovery_after_failure": true
+ },
+ "algorithms": [
+  {
+   "algorithm": "A-Priori",
+   "seconds": 0.6,
+   "peak_mb": 8.6,
+   "candidate_pairs": 68173,
+   "same_as_apriori": true,
+   "extra": {}
+  },
+  {
+   "algorithm": "PCY Basic",
+   "seconds": 0.95,
+   "peak_mb": 5.1,
+   "candidate_pairs": 1993,
+   "same_as_apriori": true,
+   "extra": {
+    "frequent_buckets": 1993
+   }
+  },
+  {
+   "algorithm": "PCY Multistage",
+   "seconds": 1.39,
+   "peak_mb": 6.1,
+   "candidate_pairs": 1993,
+   "same_as_apriori": true,
+   "extra": {
+    "frequent_buckets_pass1": 1993,
+    "frequent_buckets_pass2": 1993
+   }
+  },
+  {
+   "algorithm": "PCY Multihash",
+   "seconds": 1.29,
+   "peak_mb": 5.1,
+   "candidate_pairs": 1993,
+   "same_as_apriori": true,
+   "extra": {
+    "frequent_buckets_h1": 1993,
+    "frequent_buckets_h2": 1993
+   }
+  },
+  {
+   "algorithm": "SON Local",
+   "seconds": 2.99,
+   "peak_mb": 8.3,
+   "candidate_pairs": null,
+   "same_as_apriori": true,
+   "extra": {
+    "n_candidates": 5097,
+    "comm_pairs": 20388
+   }
+  }
+ ],
+ "matches_mlxtend": true,
+ "rules": {
+  "frequent_pairs": 1993,
+  "expected_pairs_by_chance": 1960.7,
+  "n_tests": 78160,
+  "bonferroni_threshold": 6.397134083930399e-07,
+  "rules_before": 2280,
+  "rules_after": 1769,
+  "top_rules": [
+   {
+    "antecedent": [
+     "Organic Brown Rice"
+    ],
+    "consequent": [
+     "Fresh Apple Juice",
+     "Fresh Chilli Sauce"
+    ],
+    "support": 0.0161,
+    "confidence": 0.715,
+    "lift": 42.4,
+    "interest": 0.698
+   },
+   {
+    "antecedent": [
+     "Fresh Apple Juice",
+     "Fresh Chilli Sauce"
+    ],
+    "consequent": [
+     "Organic Brown Rice"
+    ],
+    "support": 0.0161,
+    "confidence": 0.956,
+    "lift": 42.4,
+    "interest": 0.934
+   },
+   {
+    "antecedent": [
+     "Fresh Detergent"
+    ],
+    "consequent": [
+     "Classic Eggs Half",
+     "Premium Red Chilli"
+    ],
+    "support": 0.0195,
+    "confidence": 0.826,
+    "lift": 42.0,
+    "interest": 0.807
+   },
+   {
+    "antecedent": [
+     "Classic Eggs Half",
+     "Premium Red Chilli"
+    ],
+    "consequent": [
+     "Fresh Detergent"
+    ],
+    "support": 0.0195,
+    "confidence": 0.991,
+    "lift": 42.0,
+    "interest": 0.967
+   },
+   {
+    "antecedent": [
+     "Fresh Cocoa"
+    ],
+    "consequent": [
+     "Fresh Banana",
+     "Organic Black Tea"
+    ],
+    "support": 0.0198,
+    "confidence": 0.839,
+    "lift": 41.69,
+    "interest": 0.819
+   },
+   {
+    "antecedent": [
+     "Fresh Banana",
+     "Organic Black Tea"
+    ],
+    "consequent": [
+     "Fresh Cocoa"
+    ],
+    "support": 0.0198,
+    "confidence": 0.983,
+    "lift": 41.69,
+    "interest": 0.96
+   },
+   {
+    "antecedent": [
+     "Fresh Mixed Juice"
+    ],
+    "consequent": [
+     "Organic Apple",
+     "Organic Popcorn"
+    ],
+    "support": 0.02,
+    "confidence": 0.827,
+    "lift": 41.27,
+    "interest": 0.807
+   },
+   {
+    "antecedent": [
+     "Organic Apple",
+     "Organic Popcorn"
+    ],
+    "consequent": [
+     "Fresh Mixed Juice"
+    ],
+    "support": 0.02,
+    "confidence": 0.996,
+    "lift": 41.27,
+    "interest": 0.972
+   },
+   {
+    "antecedent": [
+     "Fresh Skim Milk"
+    ],
+    "consequent": [
+     "Fresh Red Chilli",
+     "Classic Shampoo"
+    ],
+    "support": 0.0193,
+    "confidence": 0.802,
+    "lift": 41.25,
+    "interest": 0.783
+   },
+   {
+    "antecedent": [
+     "Fresh Red Chilli",
+     "Classic Shampoo"
+    ],
+    "consequent": [
+     "Fresh Skim Milk"
+    ],
+    "support": 0.0193,
+    "confidence": 0.994,
+    "lift": 41.25,
+    "interest": 0.97
+   },
+   {
+    "antecedent": [
+     "Fresh Almond Milk"
+    ],
+    "consequent": [
+     "Premium Apple",
+     "Classic Cocoa"
+    ],
+    "support": 0.0212,
+    "confidence": 0.874,
+    "lift": 41.17,
+    "interest": 0.853
+   },
+   {
+    "antecedent": [
+     "Premium Apple",
+     "Classic Cocoa"
+    ],
+    "consequent": [
+     "Fresh Almond Milk"
+    ],
+    "support": 0.0212,
+    "confidence": 1.0,
+    "lift": 41.17,
+    "interest": 0.976
+   },
+   {
+    "antecedent": [
+     "Organic Dish Soap"
+    ],
+    "consequent": [
+     "Fresh Beef Cubes",
+     "Premium Dish Soap"
+    ],
+    "support": 0.0198,
+    "confidence": 0.82,
+    "lift": 41.05,
+    "interest": 0.8
+   },
+   {
+    "antecedent": [
+     "Fresh Beef Cubes",
+     "Premium Dish Soap"
+    ],
+    "consequent": [
+     "Organic Dish Soap"
+    ],
+    "support": 0.0198,
+    "confidence": 0.993,
+    "lift": 41.05,
+    "interest": 0.968
+   },
+   {
+    "antecedent": [
+     "Premium Greek Yogurt"
+    ],
+    "consequent": [
+     "Organic Oats",
+     "Organic Ice Cream"
+    ],
+    "support": 0.0194,
+    "confidence": 0.79,
+    "lift": 40.6,
+    "interest": 0.77
+   }
+  ]
+ }
+}
