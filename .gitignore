@@ -7,8 +7,8 @@ __pycache__/
 venv/
 .venv/
 
-# # Data (bari files; Kaggle se dobara download ho sakti hain)
-# data/raw/
+# # Data
+data/raw/
 # data/raw_demo/
 # data/processed/
 
