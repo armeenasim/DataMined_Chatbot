@@ -19,7 +19,7 @@ uvicorn api.main:app --port 8000
 Browser: http://localhost:8000   (Ctrl+C to stop)
 
 ## 2. Real Instacart data
-1. https://www.kaggle.com/c/instacart-market-basket-analysis/data : login, accept rules, Download All.
+1. https://www.kaggle.com/datasets/psparks/instacart-market-basket-analysis : login, accept rules, Download All.
 2. Place zip(s) in `data/raw/`, then run `python scripts/download_data.py` (this unzips the files).
    `data/raw/` should have 6 CSVs: orders, order_products__prior, order_products__train, products, aisles, departments.
 3. First small run:  `python run_all.py --users 2000 --minsup 0.005`
