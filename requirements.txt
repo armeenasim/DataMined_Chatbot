@@ -3,13 +3,13 @@ scipy
 pandas
 scikit-learn      # sirf results verify karne ke liye
 mlxtend           # sirf A-Priori verify karne ke liye
-pytest            # tests chalane ke liye
-pyspark           # SON 
-mmh3              # Bloom filter hashing
-networkx          # PageRank comparison 
+pyspark           # SON (Java 11/17 chahiye)
 fastapi
 uvicorn
 streamlit
 requests
-anthropic         #LLM se answer phrase karwane ke liye
-pytest
+anthropic         # optional: LLM se answer phrase karwane ke liye
+pyarrow
+reportlab
+networkx
+kaggle       # sirf data download script ke liye

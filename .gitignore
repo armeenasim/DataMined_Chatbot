@@ -1,33 +1,11 @@
-# Python cache
-__pycache__/
-*.py[cod]
-.pytest_cache/
-
-# Virtual environment
-venv/
+@"
 .venv/
-
-# # Data
-data/raw/
-# data/raw_demo/
-# data/processed/
-
-# # Code chalane se banne wali files
-# results/
-# artifacts/
-*.pkl
-
-# Secrets (API keys)
+__pycache__/
+data/raw*/
+data/processed/
+artifacts/
+results/
+*.zip
+kaggle.json
 .env
-
-# # Spark
-# spark-warehouse/
-# metastore_db/
-# derby.log
-
-# Editor / OS
-.vscode/
-.idea/
-.ipynb_checkpoints/
-.DS_Store
-Thumbs.db
+"@ | Set-Content -Encoding ascii fastfood-mining\.gitignore

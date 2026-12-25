@@ -1,7 +1,7 @@
 """PCY (Park-Chen-Yu) from scratch (Week 10).
-Pass 1 me item counts ke saath har pair ko hash bucket me daalte hain. Pass 2 me pair tabhi count
-hota hai jab (a) dono items frequent hon AND (b) uska bucket frequent ho (bitmap).
-Faida: pair-count table chhota -> memory kam."""
+Pass 1: along with item counts, hash every pair into a bucket. Pass 2: a pair is counted only
+if (a) both items are frequent AND (b) its bucket is frequent (bitmap).
+Benefit: pair-count table is smaller -> less memory."""
 from collections import defaultdict
 from itertools import combinations
 import numpy as np
@@ -17,7 +17,7 @@ def _tri(n):
 
 
 def _h(x, y, nb):
-    return (x * 92821 + y) % nb
+    return (x * 1000003 + y) % nb
 
 
 def pcy(baskets, min_count, max_k=3, n_buckets=1_000_003):
@@ -30,11 +30,10 @@ def pcy(baskets, min_count, max_k=3, n_buckets=1_000_003):
         if len(b) > 1:
             arr = np.asarray(b, dtype=np.int64)
             ii, jj = _tri(len(arr))
-            np.add.at(buckets, _h(arr[ii], arr[jj], n_buckets), 1)
+            np.add.at(buckets, (arr[ii] * 1000003 + arr[jj]) % n_buckets, 1)
     L1 = {(i,): c for i, c in ic.items() if c >= min_count}
     fi = {i for (i,) in L1}
-    bitmap = buckets >= min_count                   # between passes: counts -> True/False bitmap
-    del buckets                                     # int32 counts ki memory free
+    bitmap = buckets >= min_count                   # between passes: counts -> bitmap (1 bit/bucket)
     stats["frequent_buckets"] = int(bitmap.sum())
     pc = defaultdict(int)
     for b in baskets:                              # ---- PASS 2
@@ -51,44 +50,26 @@ def pcy(baskets, min_count, max_k=3, n_buckets=1_000_003):
     return freq, stats
 
 
-def _h2(x, y, nb):
-    return (x * 49999 + y * 65599) % nb
-
-
-def pcy_multistage(baskets, min_count, max_k=3, n_buckets=1_000_003):
-    """Multistage PCY: Pass 1 -> bitmap1, Pass 1.5 (sirf bitmap1 wale pairs) -> bitmap2,
-    Pass 2 me dono bitmaps check -> aur kam candidates."""
-    stats = {"candidates": {}, "variant": "multistage"}
-    ic = defaultdict(int)
-    buckets1 = np.zeros(n_buckets, dtype=np.int32)
+def _pass1(baskets, n_buckets):
+    ic, buckets = defaultdict(int), np.zeros(n_buckets, dtype=np.int64)
     for b in baskets:
         for i in b:
             ic[i] += 1
         if len(b) > 1:
             arr = np.asarray(b, dtype=np.int64)
             ii, jj = _tri(len(arr))
-            np.add.at(buckets1, _h(arr[ii], arr[jj], n_buckets), 1)
+            np.add.at(buckets, (arr[ii] * 1000003 + arr[jj]) % n_buckets, 1)
+    return ic, buckets
+
+
+def _finish(baskets, min_count, max_k, ic, passes, stats):
+    """passes: [(hash_fn, bitmap)]. Count pair only if its bucket is frequent in every bitmap."""
     L1 = {(i,): c for i, c in ic.items() if c >= min_count}
     fi = {i for (i,) in L1}
-    bitmap1 = buckets1 >= min_count
-    del buckets1
-    stats["frequent_buckets_pass1"] = int(bitmap1.sum())
-
-    buckets2 = np.zeros(n_buckets, dtype=np.int32)
-    for b in baskets:
-        t = [i for i in b if i in fi]
-        for x, y in combinations(t, 2):
-            if bitmap1[_h(x, y, n_buckets)]:
-                buckets2[_h2(x, y, n_buckets)] += 1
-    bitmap2 = buckets2 >= min_count
-    del buckets2
-    stats["frequent_buckets_pass2"] = int(bitmap2.sum())
-
     pc = defaultdict(int)
     for b in baskets:
-        t = [i for i in b if i in fi]
-        for x, y in combinations(t, 2):
-            if bitmap1[_h(x, y, n_buckets)] and bitmap2[_h2(x, y, n_buckets)]:
+        for x, y in combinations([i for i in b if i in fi], 2):
+            if all(bm[h(x, y)] for h, bm in passes):
                 pc[(x, y)] += 1
     stats["candidates"][2] = len(pc)
     freq = dict(L1)
@@ -99,39 +80,33 @@ def pcy_multistage(baskets, min_count, max_k=3, n_buckets=1_000_003):
     return freq, stats
 
 
-def pcy_multihash(baskets, min_count, max_k=3, n_buckets=500_009):
-    """Multihash PCY: Pass 1 me DO hash tables ek saath bharte hain (chhoti, aadhi memory).
-    Pass 2 me pair tabhi count hota hai jab DONO bitmaps me frequent ho."""
-    stats = {"candidates": {}, "variant": "multihash"}
+def multistage(baskets, min_count, max_k=3, n_buckets=1_000_003):
+    """3 passes: pass-2 hashes only pass-1 candidate pairs with SECOND hash to buckets again."""
+    ic, b1 = _pass1(baskets, n_buckets)
+    bm1 = b1 >= min_count
+    h1 = lambda x, y: (x * 1000003 + y) % n_buckets
+    n2 = n_buckets - 2
+    h2 = lambda x, y: (x * 31337 + y * 7919) % n2
+    fi = {i for i, c in ic.items() if c >= min_count}
+    b2 = np.zeros(n2, dtype=np.int64)
+    for b in baskets:
+        for x, y in combinations([i for i in b if i in fi], 2):
+            if bm1[h1(x, y)]:
+                b2[h2(x, y)] += 1
+    return _finish(baskets, min_count, max_k, ic, [(h1, bm1), (h2, b2 >= min_count)], {"candidates": {}})
+
+
+def multihash(baskets, min_count, max_k=3, n_buckets=1_000_003):
+    """Pass-1 memory split into two half-sized tables: two independent hash functions, both filter."""
+    half = n_buckets // 2
+    h1 = lambda x, y: (x * 1000003 + y) % half
+    h2 = lambda x, y: (x * 31337 + y * 7919) % half
     ic = defaultdict(int)
-    buckets1 = np.zeros(n_buckets, dtype=np.int32)
-    buckets2 = np.zeros(n_buckets, dtype=np.int32)
+    t1, t2 = np.zeros(half, dtype=np.int64), np.zeros(half, dtype=np.int64)
     for b in baskets:
         for i in b:
             ic[i] += 1
-        if len(b) > 1:
-            arr = np.asarray(b, dtype=np.int64)
-            ii, jj = _tri(len(arr))
-            np.add.at(buckets1, _h(arr[ii], arr[jj], n_buckets), 1)
-            np.add.at(buckets2, _h2(arr[ii], arr[jj], n_buckets), 1)
-    L1 = {(i,): c for i, c in ic.items() if c >= min_count}
-    fi = {i for (i,) in L1}
-    bitmap1 = buckets1 >= min_count
-    bitmap2 = buckets2 >= min_count
-    del buckets1, buckets2
-    stats["frequent_buckets_h1"] = int(bitmap1.sum())
-    stats["frequent_buckets_h2"] = int(bitmap2.sum())
-
-    pc = defaultdict(int)
-    for b in baskets:
-        t = [i for i in b if i in fi]
-        for x, y in combinations(t, 2):
-            if bitmap1[_h(x, y, n_buckets)] and bitmap2[_h2(x, y, n_buckets)]:
-                pc[(x, y)] += 1
-    stats["candidates"][2] = len(pc)
-    freq = dict(L1)
-    L2 = {p: c for p, c in pc.items() if c >= min_count}
-    freq.update(L2)
-    if max_k >= 3:
-        extend_levels(baskets, L2, min_count, max_k, freq, stats)
-    return freq, stats
+        for x, y in combinations(b, 2):
+            t1[h1(x, y)] += 1
+            t2[h2(x, y)] += 1
+    return _finish(baskets, min_count, max_k, ic, [(h1, t1 >= min_count), (h2, t2 >= min_count)], {"candidates": {}})

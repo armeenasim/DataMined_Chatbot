@@ -1,6 +1,6 @@
 """A-Priori from scratch (Week 9-10).
-Idea: agar itemset frequent hai to uske saare subsets bhi frequent hone chahiye (monotonicity).
-Isliye level-by-level chalte hain: L1 -> candidates C2 -> L2 -> C3 -> L3 ...
+Idea: if itemset is frequent, then all its subsets must also be frequent (monotonicity).
+So we proceed level-by-level: L1 -> candidates C2 -> L2 -> C3 -> L3 ...
 Baskets: sorted tuples of int item ids. min_count: absolute count (support * n)."""
 from collections import defaultdict
 from itertools import combinations
@@ -16,7 +16,7 @@ def count_items(baskets):
 
 
 def gen_candidates(prev, k):
-    """Join step: do (k-1)-itemsets jinka prefix same ho -> k-itemset. Prune: har (k-1)-subset frequent ho."""
+    """Join step: two (k-1)-itemsets with same prefix -> k-itemset. Prune: every (k-1)-subset must be frequent."""
     prev_sorted = sorted(prev)
     prev_set = set(prev_sorted)
     out = []
@@ -66,7 +66,7 @@ def apriori(baskets, min_count, max_k=3):
     pc = defaultdict(int)
     for b in baskets:
         t = [i for i in b if i in fi]
-        for p in combinations(t, 2):      # pass 2: HAR frequent-item pair count hota hai (memory heavy)
+        for p in combinations(t, 2):      # pass 2: EVERY frequent-item pair is counted (memory heavy)
             pc[p] += 1
     stats["candidates"][2] = len(pc)
     L2 = {p: c for p, c in pc.items() if c >= min_count}
@@ -77,7 +77,7 @@ def apriori(baskets, min_count, max_k=3):
 
 
 def measured(fn, *a, **kw):
-    """Runtime + peak memory (tracemalloc) ke saath run karo."""
+    """Run with runtime + peak memory (tracemalloc)."""
     tracemalloc.start(); t0 = time.perf_counter()
     res = fn(*a, **kw)
     dt = time.perf_counter() - t0

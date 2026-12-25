@@ -1,7 +1,7 @@
 """Step 1: Instacart CSVs -> sample -> baskets (pickle).
 
-Split (proposal Sect 7)ion: har user ka 'prior' history = mining/training data,
-uska 'train' order = held-out test (Instacart ka apna split).
+Split (proposal Section 7): each user's 'prior' history = mining/training data,
+their 'train' order = held-out test (Instacart's own split).
 """
 import pickle, argparse
 from collections import Counter

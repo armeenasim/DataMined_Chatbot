@@ -1,5 +1,5 @@
-"""SIRF SMOKE TEST: chhota Instacart-format fake dataset taake pipeline Kaggle data ke baghair chal jaye.
-Asli mining/results hamesha real Instacart par karni hain (proposal: no synthetic data)."""
+"""ONLY FOR SMOKE TEST: small Instacart-format fake dataset so the pipeline can run without Kaggle data.
+Real mining/results must always be done on real Instacart data (proposal: no synthetic data)."""
 import argparse
 from pathlib import Path
 import numpy as np, pandas as pd
@@ -63,7 +63,7 @@ def make(out: Path, n_users=3000, seed=0):
             if rng.random() < 0.5: items |= set(int(x) for x in bundles[rng.choice(fav)])
             last = k == n_ord
             orders.append((oid, u, "train" if last else "prior", k, 0, 12, 7))
-            (op_train if last else op_prior).extend((oid, i, 0, 0) for i in items)
+            (op_train if last else op_prior).extend((oid, i, pos, 0) for pos, i in enumerate(rng.permutation(sorted(items)).tolist(), 1))
             oid += 1
     pd.DataFrame(orders, columns=["order_id","user_id","eval_set","order_number","order_dow","order_hour_of_day","days_since_prior_order"]).to_csv(out / "orders.csv", index=False)
     cols = ["order_id","product_id","add_to_cart_order","reordered"]

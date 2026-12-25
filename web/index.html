@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Chatkhara: smart ordering assistant</title>
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<header>
+  <a class="logo" href="#order">Chatkhara</a>
+  <nav><a href="#order">Order</a><a href="#menu">Menu</a><a href="#insights">Insights</a></nav>
+  <button id="cartBtn" aria-controls="drawer">Cart <b id="count">0</b></button>
+</header>
+<div class="truck" aria-hidden="true"></div>
+
+<main>
+<section id="order" class="hero">
+  <div class="intro">
+    <h1>What would you like to eat?</h1>
+    <p>Write in Roman Urdu or English. Don't worry about spelling.</p>
+    <div class="chat">
+      <div id="log" aria-live="polite"></div>
+      <div id="chips"></div>
+      <form id="form">
+        <input id="q" autocomplete="off" maxlength="300" placeholder="add 2 zinger burgers" aria-label="Message">
+        <button>Send</button>
+      </form>
+    </div>
+  </div>
+  <div class="stage">
+    <canvas id="scene" aria-label="Animated 3D burger, fries and drink"></canvas>
+    <button id="explode">Open burger layers</button>
+  </div>
+</section>
+
+<section id="menu">
+  <h2>Menu</h2>
+  <p class="note">Sample prices: needs to be updated with real brand menus.</p>
+  <div id="brands" role="tablist"></div>
+  <div id="items"></div>
+</section>
+
+<section id="insights">
+  <h2>What the order data says</h2>
+  <p class="note" id="source">Mined from order baskets (grocery proxy data, not restaurant sales).</p>
+  <div id="stats"></div>
+  <div id="charts"></div>
+</section>
+</main>
+
+<aside id="drawer" aria-label="Cart" hidden>
+  <div class="dhead"><h2>Your cart</h2><button id="close">Close</button></div>
+  <ul id="cart"></ul>
+  <p class="total">Total <b id="total">Rs 0</b></p>
+  <button id="checkout">Confirm demo order</button>
+</aside>
+<div id="tip" role="tooltip" hidden></div>
+<script type="module" src="/static/scene.js"></script>
+<script type="module" src="/static/app.js"></script>
+</body>
+</html>

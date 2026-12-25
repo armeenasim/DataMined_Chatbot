@@ -3,301 +3,575 @@
   "raw": null,
   "users": 10000,
   "minsup": 0.003,
-  "min_conf": 0.2,
-  "min_lift": 1.2,
-  "partitions": 4,
   "spark": false,
-  "skip_prep": false
+  "skip_prep": false,
+  "eval_users": 2000
  },
  "data": {
-  "baskets": 27089,
-  "users": 3000,
+  "baskets": 156826,
+  "users": 10000,
+  "test_users": 10000,
   "min_support": 0.003,
-  "min_count": 82
+  "min_count": 471
  },
- "dfs_mapreduce": {
-  "dfs_stats": {
-   "n_servers": 6,
-   "replication": 3,
-   "total_chunks": 272,
-   "files": [
-    "baskets",
-    "items",
-    "orders",
-    "order_products"
-   ],
-   "chunks_per_file": {
-    "baskets": 14,
-    "items": 122,
-    "orders": 14,
-    "order_products": 122
-   },
-   "alive_servers": 6
-  },
-  "count_match_pandas": true,
-  "comm_cost_count": 41541,
-  "join_rows": 242107,
-  "comm_cost_join": 269196,
-  "killed_server": "cs_0",
-  "recovery_after_failure": true
+ "m1": {
+  "orders": 30000,
+  "rows": 302378,
+  "join_rows": 302378,
+  "join_matches_pandas": true,
+  "counts_match_pandas": true,
+  "baskets": 30000,
+  "join_comm_cost": 332378,
+  "count_map_output": 302378,
+  "count_comm_cost_with_combiner": 74466,
+  "recovered_after_server_failure": true,
+  "replica_failovers": 1,
+  "re_replicated_chunks": 12,
+  "time_s": 12.46
  },
- "algorithms": [
-  {
-   "algorithm": "A-Priori",
-   "seconds": 0.6,
-   "peak_mb": 8.6,
-   "candidate_pairs": 68173,
-   "same_as_apriori": true,
-   "extra": {}
+ "apriori_vs_pcy": {
+  "same_itemsets": true,
+  "n_frequent": 796,
+  "apriori": {
+   "time_s": 10.49,
+   "peak_mem_mb": 14.1,
+   "candidate_pairs": 119054,
+   "candidate_triples": 521
   },
-  {
-   "algorithm": "PCY Basic",
-   "seconds": 0.95,
-   "peak_mb": 5.1,
-   "candidate_pairs": 1993,
-   "same_as_apriori": true,
-   "extra": {
-    "frequent_buckets": 1993
-   }
+  "pcy": {
+   "time_s": 23.01,
+   "peak_mem_mb": 20.5,
+   "candidate_pairs": 118722,
+   "candidate_triples": 521
   },
-  {
-   "algorithm": "PCY Multistage",
-   "seconds": 1.39,
-   "peak_mb": 6.1,
-   "candidate_pairs": 1993,
-   "same_as_apriori": true,
-   "extra": {
-    "frequent_buckets_pass1": 1993,
-    "frequent_buckets_pass2": 1993
-   }
+  "pcy_multistage": {
+   "time_s": 121.08,
+   "peak_mem_mb": 19.7,
+   "same_itemsets": true,
+   "candidate_pairs": 310,
+   "candidate_triples": 521
   },
-  {
-   "algorithm": "PCY Multihash",
-   "seconds": 1.29,
-   "peak_mb": 5.1,
-   "candidate_pairs": 1993,
-   "same_as_apriori": true,
-   "extra": {
-    "frequent_buckets_h1": 1993,
-    "frequent_buckets_h2": 1993
-   }
+  "pcy_multihash": {
+   "time_s": 304.49,
+   "peak_mem_mb": 10.6,
+   "same_itemsets": true,
+   "candidate_pairs": 305,
+   "candidate_triples": 521
   },
-  {
-   "algorithm": "SON Local",
-   "seconds": 2.99,
-   "peak_mb": 8.3,
-   "candidate_pairs": null,
-   "same_as_apriori": true,
-   "extra": {
-    "n_candidates": 5097,
-    "comm_pairs": 20388
-   }
-  }
- ],
- "matches_mlxtend": true,
+  "matches_mlxtend": "skipped (MemoryError)"
+ },
+ "son": {
+  "local_same_as_apriori": true,
+  "single_machine_apriori_s": 10.49,
+  "son_local_s": 8.64,
+  "n_candidates": 914,
+  "comm_pairs": 3656
+ },
  "rules": {
-  "frequent_pairs": 1993,
-  "expected_pairs_by_chance": 1960.7,
-  "n_tests": 78160,
-  "bonferroni_threshold": 6.397134083930399e-07,
-  "rules_before": 2280,
-  "rules_after": 1769,
+  "frequent_pairs": 273,
+  "expected_pairs_by_chance": 74.3,
+  "rules_before": 119,
+  "rules_after_bonferroni": 119,
+  "bonferroni_threshold": 4.181476061049551e-07,
+  "n_tests": 119575,
   "top_rules": [
    {
     "antecedent": [
-     "Organic Brown Rice"
+     "Icelandic Style Skyr Blueberry Non-fat Yogurt"
     ],
     "consequent": [
-     "Fresh Apple Juice",
-     "Fresh Chilli Sauce"
+     "Non Fat Raspberry Yogurt"
     ],
-    "support": 0.0161,
-    "confidence": 0.715,
-    "lift": 42.4,
-    "interest": 0.698
+    "support": 0.0031,
+    "confidence": 0.466,
+    "lift": 71.72,
+    "interest": 0.46
    },
    {
     "antecedent": [
-     "Fresh Apple Juice",
-     "Fresh Chilli Sauce"
+     "Non Fat Raspberry Yogurt"
     ],
     "consequent": [
-     "Organic Brown Rice"
+     "Icelandic Style Skyr Blueberry Non-fat Yogurt"
     ],
-    "support": 0.0161,
-    "confidence": 0.956,
-    "lift": 42.4,
-    "interest": 0.934
+    "support": 0.0031,
+    "confidence": 0.484,
+    "lift": 71.72,
+    "interest": 0.478
    },
    {
     "antecedent": [
-     "Fresh Detergent"
+     "Lime Sparkling Water"
     ],
     "consequent": [
-     "Classic Eggs Half",
-     "Premium Red Chilli"
+     "Sparkling Water Grapefruit"
     ],
-    "support": 0.0195,
-    "confidence": 0.826,
-    "lift": 42.0,
-    "interest": 0.807
+    "support": 0.0037,
+    "confidence": 0.272,
+    "lift": 12.27,
+    "interest": 0.25
    },
    {
     "antecedent": [
-     "Classic Eggs Half",
-     "Premium Red Chilli"
+     "Bunched Cilantro"
     ],
     "consequent": [
-     "Fresh Detergent"
+     "Limes"
     ],
-    "support": 0.0195,
-    "confidence": 0.991,
-    "lift": 42.0,
-    "interest": 0.967
+    "support": 0.0036,
+    "confidence": 0.262,
+    "lift": 5.84,
+    "interest": 0.217
    },
    {
     "antecedent": [
-     "Fresh Cocoa"
+     "Organic Cilantro"
     ],
     "consequent": [
-     "Fresh Banana",
-     "Organic Black Tea"
+     "Limes"
     ],
-    "support": 0.0198,
-    "confidence": 0.839,
-    "lift": 41.69,
-    "interest": 0.819
+    "support": 0.0059,
+    "confidence": 0.259,
+    "lift": 5.78,
+    "interest": 0.214
    },
    {
     "antecedent": [
-     "Fresh Banana",
-     "Organic Black Tea"
+     "Jalapeno Peppers"
     ],
     "consequent": [
-     "Fresh Cocoa"
+     "Limes"
     ],
-    "support": 0.0198,
-    "confidence": 0.983,
-    "lift": 41.69,
-    "interest": 0.96
+    "support": 0.0033,
+    "confidence": 0.258,
+    "lift": 5.75,
+    "interest": 0.213
    },
    {
     "antecedent": [
-     "Fresh Mixed Juice"
+     "Organic Garlic"
     ],
     "consequent": [
-     "Organic Apple",
-     "Organic Popcorn"
+     "Organic Yellow Onion"
     ],
-    "support": 0.02,
-    "confidence": 0.827,
-    "lift": 41.27,
-    "interest": 0.807
+    "support": 0.007,
+    "confidence": 0.207,
+    "lift": 5.65,
+    "interest": 0.17
    },
    {
     "antecedent": [
-     "Organic Apple",
-     "Organic Popcorn"
+     "Bag of Organic Bananas",
+     "Organic Strawberries"
     ],
     "consequent": [
-     "Fresh Mixed Juice"
+     "Organic Hass Avocado"
     ],
-    "support": 0.02,
-    "confidence": 0.996,
-    "lift": 41.27,
-    "interest": 0.972
+    "support": 0.0056,
+    "confidence": 0.287,
+    "lift": 4.36,
+    "interest": 0.221
    },
    {
     "antecedent": [
-     "Fresh Skim Milk"
+     "Bag of Organic Bananas",
+     "Organic Raspberries"
     ],
     "consequent": [
-     "Fresh Red Chilli",
-     "Classic Shampoo"
+     "Organic Hass Avocado"
     ],
-    "support": 0.0193,
-    "confidence": 0.802,
-    "lift": 41.25,
-    "interest": 0.783
+    "support": 0.0035,
+    "confidence": 0.278,
+    "lift": 4.22,
+    "interest": 0.212
    },
    {
     "antecedent": [
-     "Fresh Red Chilli",
-     "Classic Shampoo"
+     "Organic Baby Spinach",
+     "Banana"
     ],
     "consequent": [
-     "Fresh Skim Milk"
+     "Organic Avocado"
     ],
-    "support": 0.0193,
-    "confidence": 0.994,
-    "lift": 41.25,
-    "interest": 0.97
+    "support": 0.0034,
+    "confidence": 0.226,
+    "lift": 4.08,
+    "interest": 0.171
    },
    {
     "antecedent": [
-     "Fresh Almond Milk"
+     "Organic Raspberries",
+     "Organic Hass Avocado"
     ],
     "consequent": [
-     "Premium Apple",
-     "Classic Cocoa"
+     "Bag of Organic Bananas"
     ],
-    "support": 0.0212,
-    "confidence": 0.874,
-    "lift": 41.17,
-    "interest": 0.853
+    "support": 0.0035,
+    "confidence": 0.456,
+    "lift": 3.88,
+    "interest": 0.338
    },
    {
     "antecedent": [
-     "Premium Apple",
-     "Classic Cocoa"
+     "Bag of Organic Bananas",
+     "Organic Baby Spinach"
     ],
     "consequent": [
-     "Fresh Almond Milk"
+     "Organic Hass Avocado"
     ],
-    "support": 0.0212,
-    "confidence": 1.0,
-    "lift": 41.17,
-    "interest": 0.976
+    "support": 0.0039,
+    "confidence": 0.248,
+    "lift": 3.77,
+    "interest": 0.182
    },
    {
     "antecedent": [
-     "Organic Dish Soap"
+     "Organic Strawberries",
+     "Organic Hass Avocado"
     ],
     "consequent": [
-     "Fresh Beef Cubes",
-     "Premium Dish Soap"
+     "Bag of Organic Bananas"
     ],
-    "support": 0.0198,
-    "confidence": 0.82,
-    "lift": 41.05,
-    "interest": 0.8
+    "support": 0.0056,
+    "confidence": 0.419,
+    "lift": 3.56,
+    "interest": 0.301
    },
    {
     "antecedent": [
-     "Fresh Beef Cubes",
-     "Premium Dish Soap"
+     "Bag of Organic Bananas",
+     "Organic Raspberries"
     ],
     "consequent": [
-     "Organic Dish Soap"
+     "Organic Strawberries"
     ],
-    "support": 0.0198,
-    "confidence": 0.993,
-    "lift": 41.05,
-    "interest": 0.968
+    "support": 0.0037,
+    "confidence": 0.294,
+    "lift": 3.54,
+    "interest": 0.211
    },
    {
     "antecedent": [
-     "Premium Greek Yogurt"
+     "Organic Lemon"
     ],
     "consequent": [
-     "Organic Oats",
-     "Organic Ice Cream"
+     "Organic Hass Avocado"
     ],
-    "support": 0.0194,
-    "confidence": 0.79,
-    "lift": 40.6,
-    "interest": 0.77
+    "support": 0.0062,
+    "confidence": 0.229,
+    "lift": 3.49,
+    "interest": 0.164
    }
   ]
- }
+ },
+ "query_matching": {
+  "queries": 100,
+  "exact_match_baseline": 0.37,
+  "shingle_names_only": 0.97,
+  "shingle_with_aliases": 1.0
+ },
+ "lsh": {
+  "users": 3000,
+  "true_pairs": 151,
+  "jaccard_threshold": 0.2,
+  "exact_time_s": 0.623,
+  "configs": [
+   {
+    "bands": 50,
+    "rows": 2,
+    "approx_threshold": 0.141,
+    "candidates": 81892,
+    "recall": 0.9205,
+    "false_negative_rate": 0.0795,
+    "false_positive_rate": 0.9983,
+    "time_s": 1.305,
+    "speedup_vs_exact": 0.48
+   },
+   {
+    "bands": 33,
+    "rows": 3,
+    "approx_threshold": 0.312,
+    "candidates": 3277,
+    "recall": 0.3841,
+    "false_negative_rate": 0.6159,
+    "false_positive_rate": 0.9823,
+    "time_s": 0.452,
+    "speedup_vs_exact": 1.38
+   },
+   {
+    "bands": 25,
+    "rows": 4,
+    "approx_threshold": 0.447,
+    "candidates": 122,
+    "recall": 0.0464,
+    "false_negative_rate": 0.9536,
+    "false_positive_rate": 0.9426,
+    "time_s": 0.475,
+    "speedup_vs_exact": 1.31
+   },
+   {
+    "bands": 20,
+    "rows": 5,
+    "approx_threshold": 0.549,
+    "candidates": 9,
+    "recall": 0.0066,
+    "false_negative_rate": 0.9934,
+    "false_positive_rate": 0.8889,
+    "time_s": 0.306,
+    "speedup_vs_exact": 2.03
+   },
+   {
+    "bands": 10,
+    "rows": 10,
+    "approx_threshold": 0.794,
+    "candidates": 0,
+    "recall": 0.0,
+    "false_negative_rate": 1.0,
+    "false_positive_rate": 0.0,
+    "time_s": 0.05,
+    "speedup_vs_exact": 12.39
+   }
+  ]
+ },
+ "clustering": {
+  "elbow": [
+   {
+    "k": 2,
+    "sse": 643.4874,
+    "silhouette": 0.2003
+   },
+   {
+    "k": 3,
+    "sse": 577.313,
+    "silhouette": 0.1708
+   },
+   {
+    "k": 4,
+    "sse": 532.3708,
+    "silhouette": 0.1465
+   },
+   {
+    "k": 5,
+    "sse": 495.2574,
+    "silhouette": 0.1569
+   },
+   {
+    "k": 6,
+    "sse": 468.6863,
+    "silhouette": 0.155
+   },
+   {
+    "k": 7,
+    "sse": 447.5595,
+    "silhouette": 0.1518
+   },
+   {
+    "k": 8,
+    "sse": 429.3166,
+    "silhouette": 0.1362
+   },
+   {
+    "k": 9,
+    "sse": 413.7549,
+    "silhouette": 0.1108
+   },
+   {
+    "k": 10,
+    "sse": 402.0688,
+    "silhouette": 0.109
+   }
+  ],
+  "chosen_k": 3,
+  "silhouette": 0.1708,
+  "hierarchical_suggested_k": 4,
+  "segments": [
+   {
+    "id": 0,
+    "size": 5110,
+    "top_departments": [
+     "produce",
+     "dairy eggs",
+     "pantry"
+    ],
+    "avg_distinct_items": 77.0
+   },
+   {
+    "id": 1,
+    "size": 3099,
+    "top_departments": [
+     "produce",
+     "dairy eggs",
+     "pantry"
+    ],
+    "avg_distinct_items": 55.3
+   },
+   {
+    "id": 2,
+    "size": 1791,
+    "top_departments": [
+     "beverages",
+     "snacks",
+     "dairy eggs"
+    ],
+    "avg_distinct_items": 45.9
+   }
+  ],
+  "sklearn_sse_same_k": 577.3147,
+  "own_sse": 577.313
+ },
+ "scale_clustering": {
+  "kmeans_sse": 577.313,
+  "bfr": {
+   "sse": 591.8902,
+   "max_points_in_memory": 2503,
+   "compressed_sets": 21
+  },
+  "cure": {
+   "sse": 738.3498,
+   "representatives": 22,
+   "sample": 600,
+   "clusters_found": 3
+  },
+  "memory_limit_points": 2500
+ },
+ "recommenders": [
+  {
+   "model": "most_popular",
+   "exclude_seen": false,
+   "users": 2000,
+   "precision@10": 0.0714,
+   "hit_rate@10": 0.4465,
+   "recall@10": 0.0677
+  },
+  {
+   "model": "item_item_cf",
+   "exclude_seen": false,
+   "users": 2000,
+   "precision@10": 0.0822,
+   "hit_rate@10": 0.4725,
+   "recall@10": 0.0779
+  },
+  {
+   "model": "user_user_cf_lsh",
+   "exclude_seen": false,
+   "users": 2000,
+   "precision@10": 0.066,
+   "hit_rate@10": 0.422,
+   "recall@10": 0.0693
+  },
+  {
+   "model": "content_based",
+   "exclude_seen": false,
+   "users": 2000,
+   "precision@10": 0.0482,
+   "hit_rate@10": 0.3225,
+   "recall@10": 0.0494
+  },
+  {
+   "model": "most_popular",
+   "exclude_seen": true,
+   "users": 2000,
+   "precision@10": 0.0161,
+   "hit_rate@10": 0.134,
+   "recall@10": 0.015
+  },
+  {
+   "model": "item_item_cf",
+   "exclude_seen": true,
+   "users": 2000,
+   "precision@10": 0.021,
+   "hit_rate@10": 0.166,
+   "recall@10": 0.0202
+  },
+  {
+   "model": "user_user_cf_lsh",
+   "exclude_seen": true,
+   "users": 2000,
+   "precision@10": 0.0144,
+   "hit_rate@10": 0.1185,
+   "recall@10": 0.0139
+  },
+  {
+   "model": "content_based",
+   "exclude_seen": true,
+   "users": 2000,
+   "precision@10": 0.0115,
+   "hit_rate@10": 0.099,
+   "recall@10": 0.0109
+  }
+ ],
+ "streams": {
+  "stream_orders": 156826,
+  "reservoir_size": 2000,
+  "top20_mean_relative_error": 0.0656,
+  "bloom_bits": 6203746,
+  "bloom_hashes": 7,
+  "bloom_false_negatives": 0,
+  "bloom_fpr_measured": 0.0111,
+  "bloom_fpr_theory": 0.01,
+  "trending_matches_recount": true
+ },
+ "pagerank": {
+  "nodes": 20581,
+  "edges": 214405,
+  "iterations_with_teleport": 41,
+  "iterations_without_teleport": 200,
+  "mass_left_without_teleport": 0.4003,
+  "max_diff_vs_networkx": 1.1914010316499413e-10,
+  "top10_same_as_networkx": true,
+  "top": [
+   {
+    "item": "Banana",
+    "score": 0.00963
+   },
+   {
+    "item": "Bag of Organic Bananas",
+    "score": 0.00618
+   },
+   {
+    "item": "Organic Strawberries",
+    "score": 0.00529
+   },
+   {
+    "item": "Organic Baby Spinach",
+    "score": 0.00517
+   },
+   {
+    "item": "Organic Avocado",
+    "score": 0.00432
+   },
+   {
+    "item": "Organic Hass Avocado",
+    "score": 0.004
+   },
+   {
+    "item": "Large Lemon",
+    "score": 0.00345
+   },
+   {
+    "item": "Limes",
+    "score": 0.00326
+   },
+   {
+    "item": "Organic Yellow Onion",
+    "score": 0.00287
+   },
+   {
+    "item": "Strawberries",
+    "score": 0.00284
+   }
+  ]
+ },
+ "pagerank_top": [
+  "Banana",
+  "Bag of Organic Bananas",
+  "Organic Strawberries",
+  "Organic Baby Spinach",
+  "Organic Avocado",
+  "Organic Hass Avocado",
+  "Large Lemon",
+  "Limes",
+  "Organic Yellow Onion",
+  "Strawberries"
+ ]
 }
